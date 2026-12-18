@@ -253,6 +253,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
 .ghostbtn{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;min-height:48px}
 .copied{display:none;color:var(--green);font-weight:700;font-size:13px}
 .senderr{display:none;color:#b42318;font-weight:600;font-size:13px}
+.seeit{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#c24e0a}
 </style>
 </head>
 <body>
@@ -286,14 +287,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
       <section class="card">
         <h2>What's new in this version</h2>
         <ul>
-          <li><span class="newpill">NEW</span>Fun sign-up questionnaire <span>— a staged tap-through: interest bubbles you can multi-pick (fitness, sporting events, comedy, nightclubs, museums, sightseeing and more), then an early person / night person rhythm stage. Your picks shape the suggestions you see after.</span></li>
-          <li><span class="newpill">NEW</span>Tonight &amp; This week on Discover <span>— working tabs with real, tappable event cards pulled from across the Plugd cities. Add one and it lands in My Day.</span></li>
-          <li><span class="newpill">NEW</span>Pluggy <span>— tap the orange button inside the phone. She talks first and helps you find your way around.</span></li>
-          <li>My Trips, tightened up <span>— compact Airbnb-style cards, city and dates leading, a countdown chip on upcoming trips, and completed trips get a List / Month view toggle.</span></li>
-          <li>My Day, calmer <span>— quieter rows, green progress fill, less box-and-words noise. Same one-tap Build my day from any city page.</span></li>
-          <li>Profile points card <span>— balance up top with the full milestone ladder: 75 points = 15% off, 900 = 15% off partner-funded, 1,200 = 20% off, 2,500 = a free add-on up to $40. Points earn only from paid bookings, a flat 15 per booking.</span></li>
-          <li>Plug mode <span>— four squared tiles (Dashboard, Calendar, Listings, Menu), hold for 1 second to switch modes, smart pricing on the calendar, listings with Create Listing, and a reviews preview.</span></li>
-          <li>Discover stays as you liked it <span>— greeting, white search pill, bright orange Find Your Plug button, top six cities, then “See more cities” for the other five (11 total).</span></li>
+          <li><span class="newpill">NEW</span>Fun sign-up questionnaire <span>— a staged tap-through: interest bubbles you can multi-pick (fitness, sporting events, comedy, nightclubs, museums, sightseeing and more), then an early person / night person rhythm stage. Your picks shape the suggestions you see after.</span><span class="seeit">→ Press “Sign-up questionnaire” above to see this feature</span></li>
+          <li><span class="newpill">NEW</span>Tonight &amp; This week on Discover <span>— working tabs with real, tappable event cards pulled from across the Plugd cities. Add one and it lands in My Day.</span><span class="seeit">→ Press “Discover” above to see this feature</span></li>
+          <li><span class="newpill">NEW</span>Pluggy <span>— tap the orange button inside the phone. She talks first and helps you find your way around.</span><span class="seeit">→ Press the orange plug button inside the phone to see this feature</span></li>
+          <li>My Trips, tightened up <span>— compact Airbnb-style cards, city and dates leading, a countdown chip on upcoming trips, and completed trips get a List / Month view toggle.</span><span class="seeit">→ Press “My Trips” above to see this feature</span></li>
+          <li>My Day, calmer <span>— quieter rows, green progress fill, less box-and-words noise. Same one-tap Build my day from any city page.</span><span class="seeit">→ Press “My Day” above to see this feature</span></li>
+          <li>Profile points card <span>— balance up top with the full milestone ladder: 75 points = 15% off, 900 = 15% off partner-funded, 1,200 = 20% off, 2,500 = a free add-on up to $40. Points earn only from paid bookings, a flat 15 per booking.</span><span class="seeit">→ Press “Profile &amp; Plug Points” above to see this feature</span></li>
+          <li>Plug mode <span>— four squared tiles (Dashboard, Calendar, Listings, Menu), hold for 1 second to switch modes, smart pricing on the calendar, listings with Create Listing, and a reviews preview.</span><span class="seeit">→ Press “Plug mode” above to see this feature</span></li>
+          <li>Discover stays as you liked it <span>— greeting, white search pill, bright orange Find Your Plug button, top six cities, then “See more cities” for the other five (11 total).</span><span class="seeit">→ Press “Discover” above to see this feature</span></li>
         </ul>
       </section>
 
@@ -535,24 +536,26 @@ footer{max-width:1180px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
   </div>
 
   <!--
-    REPEATABLE SNAPSHOT FEEDBACK PATTERN — the version that worked the first time.
+    REPEATABLE SNAPSHOT FEEDBACK PATTERN — copied from the first snapshot /
+    founder demo that worked (proven 2026-11-24, rule set 2026-12-18).
     Reuse this exact block for every future Plugd snapshot update. Do not swap it:
-    1. Same questions, same field names, every time.
-    2. Native form POST to the same FormSubmit endpoint (NOT the /ajax/ fetch version —
-       the fetch version is the one that hung on "Sending…" and delivered nothing).
-    3. Form targets the hidden iframe below, so the page never leaves the snapshot.
-    4. "Sent" shows when that iframe finishes loading; a 15-second timer restores the
-       button with an error if it never loads, so Send can never stick on "Sending…".
-    5. Copy my answers stays as a backup only — Send is the primary path.
+    1. Same questions, same field names, every time, including the name field.
+    2. Fetch POST as JSON to the FormSubmit AJAX endpoint:
+       https://formsubmit.co/ajax/1653604f285244e3aa27c13628628bed
+       (alias for starmakingplays@muse.ai) with _subject
+       "Plugd demo: Founder feedback" and _template "table".
+    3. Button disables and reads "Sending…" in flight. "Sent — Muse has
+       your answers ✓" shows ONLY when the response success is "true".
+       Any other result shows the error line and points to Copy my answers.
+    4. Copy my answers stays on the form as backup only — Send is primary.
+       No mailto routes, ever.
+    5. Activation is per domain: a new hosting domain needs its FormSubmit
+       activation link clicked from the Muse Mail inbox before sends land.
   -->
   <section class="quiz" id="feedback">
     <h2>Founders — tell us what you think</h2>
-    <p class="qsub">Clicked around the preview? Answer these, hit <b>Send to Muse</b> — your answers go straight to Muse's inbox at starmakingplays@muse.ai, and you'll see "Sent" here as soon as the send completes. Muse pulls your answers from that inbox to make changes. Copy is still here if you want to paste into the group chat instead.</p>
-    <form id="quizForm" action="https://formsubmit.co/1653604f285244e3aa27c13628628bed" method="POST" target="feedbackTarget">
-      <input type="hidden" name="_subject" value="Plugd demo: Founder feedback" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="All answers" id="feedbackSummaryField" value="" />
+    <p class="qsub">Clicked around the preview? Answer these, hit <b>Send to Muse</b> — your answers go straight to Muse's inbox at starmakingplays@muse.ai, and you'll see "Sent" here only once the send is confirmed. Muse pulls your answers from that inbox to make changes. Copy is still here if you want to paste into the group chat instead.</p>
+    <form id="quizForm">
       <div class="qgrid">
         <div class="qf">
           <label for="qName">Your name <span>— so we know who filled this out</span></label>
@@ -621,7 +624,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
         <span class="senderr" id="sendErrMsg">That didn't send — check your connection and try again, or use Copy my answers and paste it in the group chat.</span>
       </div>
     </form>
-    <iframe name="feedbackTarget" id="feedbackTarget" style="display:none" aria-hidden="true" title="Feedback send" tabindex="-1"></iframe>
   </section>
 </div>
 <footer>Plugd Preview Snapshot · Updated static copy for the founders · Photos: the 11 Plugd cities — Miami, Charlotte, Atlanta, Philadelphia, New York, Los Angeles, Chicago, Houston, Las Vegas, New Orleans &amp; Nashville · Plug Points in the live app earn only from paid bookings (15 per booking).</footer>
@@ -846,23 +848,42 @@ document.getElementById('pluggyClose').addEventListener('click',function(){ plug
 document.getElementById('pluggyRow').addEventListener('click',function(){ pluggyPanel.classList.add('open'); });
 </script>
 <script>
-/* Feedback form — REPEATABLE PATTERN v1 (the first-snapshot version that delivered).
-   Native POST to FormSubmit via hidden iframe. No fetch, no /ajax/ endpoint:
-   that is the version that stuck on "Sending…" and delivered nothing. */
+/* Feedback form — REPEATABLE PATTERN: copied from the first snapshot /
+   founder demo that worked. Fetch POST as JSON to the FormSubmit AJAX
+   endpoint. "Sent" shows ONLY after the endpoint returns success "true".
+   Copy my answers stays as backup. No mailto, ever. Reuse verbatim for
+   every future Plugd snapshot update — do not improvise a new send. */
 (function(){
+  var ENDPOINT = "https://formsubmit.co/ajax/1653604f285244e3aa27c13628628bed";
   function val(id){ var el = document.getElementById(id); return el ? (el.value || "").trim() : ""; }
   function radio(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : "—"; }
+  function buildPayload(){
+    return {
+      "Name": val("qName") || "—",
+      "Overall first impression": radio("Overall first impression"),
+      "First thing tapped": radio("First thing tapped"),
+      "Did things work as expected": radio("Did things work as expected"),
+      "What worked best": val("qBest") || "—",
+      "What confused me / felt off": val("qConfusing") || "—",
+      "What is missing": val("qMissing") || "—",
+      "Would you send it to a solo traveler friend": radio("Would you send it to a solo traveler friend"),
+      "Anything else": val("qAnything") || "—",
+      "_subject": "Plugd demo: Founder feedback",
+      "_template": "table"
+    };
+  }
   function buildFeedbackText(){
+    var p = buildPayload();
     return [
-      "Plugd founder feedback — " + (val("qName") || "a founder"),
-      "Overall first impression: " + radio("Overall first impression"),
-      "First thing I tapped: " + radio("First thing tapped"),
-      "Did things work the way I expected? " + radio("Did things work as expected"),
-      "What worked best: " + (val("qBest") || "—"),
-      "What confused me / felt off: " + (val("qConfusing") || "—"),
-      "What's missing: " + (val("qMissing") || "—"),
-      "Would I send it to a solo traveler friend? " + radio("Would you send it to a solo traveler friend"),
-      "Anything else: " + (val("qAnything") || "—")
+      "Plugd founder feedback — " + p["Name"],
+      "Overall first impression: " + p["Overall first impression"],
+      "First thing I tapped: " + p["First thing tapped"],
+      "Did things work the way I expected? " + p["Did things work as expected"],
+      "What worked best: " + p["What worked best"],
+      "What confused me / felt off: " + p["What confused me / felt off"],
+      "What's missing: " + p["What is missing"],
+      "Would I send it to a solo traveler friend? " + p["Would you send it to a solo traveler friend"],
+      "Anything else: " + p["Anything else"]
     ].join("\n");
   }
   function copyText(text, done){
@@ -889,43 +910,44 @@ document.getElementById('pluggyRow').addEventListener('click',function(){ pluggy
   }
   var form = document.getElementById("quizForm");
   var sendBtn = document.getElementById("sendAnswers");
-  var frame = document.getElementById("feedbackTarget");
-  var sending = false, sendTimer = null;
-  function finishSend(ok){
-    if (!sending) return;
-    sending = false;
-    if (sendTimer){ clearTimeout(sendTimer); sendTimer = null; }
-    if (sendBtn){ sendBtn.disabled = false; sendBtn.textContent = "Send to Muse"; }
-    var sentMsg = document.getElementById("sentMsg");
-    var errMsg = document.getElementById("sendErrMsg");
-    if (ok){
-      if (errMsg) errMsg.style.display = "none";
-      if (sentMsg){ sentMsg.style.display = "inline"; setTimeout(function(){ sentMsg.style.display = "none"; }, 8000); }
-    } else {
-      if (sentMsg) sentMsg.style.display = "none";
-      if (errMsg) errMsg.style.display = "block";
-    }
-  }
-  if (frame){
-    frame.addEventListener("load", function(){ finishSend(true); });
-  }
   if (form && sendBtn){
-    form.addEventListener("submit", function(){
-      var summary = document.getElementById("feedbackSummaryField");
-      if (summary) summary.value = buildFeedbackText();
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
       var sentMsg = document.getElementById("sentMsg");
       var errMsg = document.getElementById("sendErrMsg");
       var copiedMsg = document.getElementById("copiedMsg");
       if (sentMsg) sentMsg.style.display = "none";
       if (copiedMsg) copiedMsg.style.display = "none";
       if (errMsg) errMsg.style.display = "none";
-      sending = true;
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
-      /* Never leave the button stuck on Sending… — if the frame never
-         finishes loading, restore it and show the error + Copy fallback. */
-      sendTimer = setTimeout(function(){ finishSend(false); }, 15000);
-      /* The native POST (form action + target=feedbackTarget) does the send. */
+      var controller = ("AbortController" in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function(){ controller.abort(); }, 15000) : null;
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(buildPayload()),
+        signal: controller ? controller.signal : undefined
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; });
+      }).then(function(data){
+        if (timer) clearTimeout(timer);
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send to Muse";
+        if (data && String(data.success) === "true"){
+          if (errMsg) errMsg.style.display = "none";
+          if (sentMsg){ sentMsg.style.display = "inline"; setTimeout(function(){ sentMsg.style.display = "none"; }, 8000); }
+        } else {
+          if (sentMsg) sentMsg.style.display = "none";
+          if (errMsg) errMsg.style.display = "block";
+        }
+      }).catch(function(){
+        if (timer) clearTimeout(timer);
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send to Muse";
+        if (sentMsg) sentMsg.style.display = "none";
+        if (errMsg) errMsg.style.display = "block";
+      });
     });
   }
 })();
